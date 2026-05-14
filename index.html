@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNK48 Locker Box Schedule</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/script.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Shock Me Girls Locker Box Schedule</h1>
+        <p class="subtitle">May, 16th 2026 @ Paradise Park</p>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="activityFilter">Filter Activity:</label>
+                <select id="activityFilter">
+                    <option value="all">All Activities</option>
+                    <option value="Meet & Receive">Meet & Receive</option>
+                    <option value="2-Shot">2-Shot</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="memberFilter">Filter Member:</label>
+                <select id="memberFilter">
+                    <option value="all">All Members</option>
+                    <option value="Emmy">Emmy</option>
+                    <option value="Luksorn">Luksorn</option>
+                    <option value="Marine">Marine</option>
+                    <option value="Monet">Monet</option>
+                    <option value="Khowjow">Khowjow</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Activity</th>
+                        <th>Member</th>
+                        <th>Round</th>
+                        <th>Time</th>
+                        <th>Close Time</th>
+                        <th>Lane</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows will be loaded dynamically from js/schedule.json -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!--<script src="js/script.js"></script>-->
+</body>
+</html>

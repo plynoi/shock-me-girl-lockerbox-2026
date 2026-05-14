@@ -1,0 +1,40 @@
+# BNK48 Locker Box Schedule
+
+A lightweight, interactive web application to display and filter the (some of) BNK48 members Locker Box schedule on May, 16th @ Paradise Park. This project focuses on clean code organization and optimized performance using modern JavaScript techniques.
+
+## 🚀 Features
+
+- **Dynamic Data Loading**: Fetches schedule data from a central `schedule.json` file.
+- **Interactive Filtering**: Filter by Activity and Member to find specific rounds instantly.
+- **Optimized Performance**: Uses row caching and single-batch DOM updates for a smooth user experience.
+- **Responsive Design**: Support for mobile, iPad, and desktop displays with smooth horizontal table scrolling.
+- **Clean Structure**: Separates HTML, CSS, JS, and Data for better maintainability.
+
+## 📁 Project Structure
+
+```text
+/
+├── index.html       # Application structure
+├── css/
+│   └── styles.css   # Visual styling
+├── js/
+│   ├── script.js    # Optimized interaction logic
+│   └── schedule.json # Centralized schedule data
+└── LICENSE.md       # MIT License
+```
+
+## 🛠️ Tech Stack
+
+- **HTML5**: Semantic markup.
+- **CSS3**: Modern layout and styling.
+- **JavaScript (ES6+)**: Async/Await, Fetch API, and DOM optimization.
+
+## 📖 Usage
+
+Simply open `index.html` in a web browser to view the application. 
+
+*Note: Since the application uses the Fetch API to load `schedule.json`, it should be served via a local web server (like Live Server in VS Code) to avoid CORS issues when running locally.*
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
