@@ -2,6 +2,11 @@
 
 A lightweight, interactive web application to display and filter the (some of) BNK48 members Locker Box schedule on May, 16th @ Paradise Park. This project focuses on clean code organization and optimized performance using modern JavaScript techniques.
 
+## Website Access
+
+[https://plynoi.github.io/shock-me-girl-lockerbox-2026/](https://plynoi.github.io/shock-me-girl-lockerbox-2026/) website hosted by GitHub Pages.
+
+
 ## 🚀 Features
 
 - **Dynamic Data Loading**: Fetches schedule data from a central `schedule.json` file.
