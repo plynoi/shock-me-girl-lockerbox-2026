@@ -53,6 +53,26 @@ th {
     text-transform: uppercase;
     font-size: 14px;
     letter-spacing: 0.5px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition: background-color 0.2s ease;
+}
+th:hover {
+    background-color: #ec407a;
+}
+th::after {
+    content: ' ↕';
+    font-size: 10px;
+    opacity: 0.5;
+}
+th.sort-asc::after {
+    content: ' ↑';
+    opacity: 1;
+}
+th.sort-desc::after {
+    content: ' ↓';
+    opacity: 1;
 }
 tr:nth-child(even) {
     background-color: #fafafa;
@@ -68,6 +88,10 @@ tr:hover {
 .activity-2shot {
     font-weight: 600;
     color: #e91e63;
+}
+.activity-fansign {
+    font-weight: 600;
+    color: #ff9800;
 }
 .lane-badge {
     background-color: #eeeeee;

@@ -6,6 +6,9 @@ A lightweight, interactive web application to display and filter the (some of) B
 
 - **Dynamic Data Loading**: Fetches schedule data from a central `schedule.json` file.
 - **Interactive Filtering**: Filter by Activity and Member to find specific rounds instantly.
+- **Smart Logic**: Automatic context-aware filtering (e.g., auto-selecting "Pancake" when "Fansign" is chosen).
+- **Column Sorting**: Click any table header to sort by that column in ascending or descending order.
+- **Default Ordering**: Automatically sorts by time on initial load.
 - **Optimized Performance**: Uses row caching and single-batch DOM updates for a smooth user experience.
 - **Responsive Design**: Support for mobile, iPad, and desktop displays with smooth horizontal table scrolling.
 - **Clean Structure**: Separates HTML, CSS, JS, and Data for better maintainability.
