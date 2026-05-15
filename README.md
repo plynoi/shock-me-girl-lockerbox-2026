@@ -1,5 +1,7 @@
 # BNK48 Locker Box Schedule
 
+- Last Updated: May 2025
+
 A lightweight, interactive web application to display and filter the (some of) BNK48 members Locker Box schedule on May, 16th @ Paradise Park. This project focuses on clean code organization and optimized performance using modern JavaScript techniques.
 
 ## Website Access
