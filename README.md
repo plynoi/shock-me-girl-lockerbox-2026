@@ -6,11 +6,11 @@ A lightweight, interactive web application to display and filter the (some of) B
 
 [https://plynoi.github.io/shock-me-girl-lockerbox-2026/](https://plynoi.github.io/shock-me-girl-lockerbox-2026/) website hosted by GitHub Pages.
 
-
 ## 🚀 Features
 
 - **Dynamic Data Loading**: Fetches schedule data from a central `schedule.json` file.
 - **Interactive Filtering**: Filter by Activity and Member to find specific rounds instantly.
+- **Multi-Schedule Support**: Toggle between the full schedule and a specialized "Plynoi Schedule" using a single JSON source.
 - **Smart Logic**: Automatic context-aware filtering (e.g., auto-selecting "Pancake" when "Fansign" is chosen).
 - **Column Sorting**: Click any table header to sort by that column in ascending or descending order.
 - **Default Ordering**: Automatically sorts by time on initial load.
@@ -27,7 +27,7 @@ A lightweight, interactive web application to display and filter the (some of) B
 │   └── styles.css   # Visual styling
 ├── js/
 │   ├── script.js    # Optimized interaction logic
-│   └── schedule.json # Centralized schedule data
+│   └── schedule.json # Unified schedule data source
 └── LICENSE.md       # MIT License
 ```
 

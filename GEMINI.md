@@ -16,7 +16,9 @@ This directory contains a lightweight, interactive web application designed to d
     - Data fetching and `rowCache` optimization.
     - Dynamic table rendering and column sorting.
     - Specialized UI logic (e.g., auto-selecting "Pancake" for "Fansign" activities).
-- **`js/schedule.json`**: The single source of truth for the schedule data.
+    - Multi-schedule support (toggling between "Plynoi Schedule" and standard schedule).
+- **`js/schedule.json`**: The single source of truth for the standard schedule data.
+- **`js/plynoi_schedule.json`**: Data source for the specialized "Plynoi Schedule".
 
 ## 🚀 Running the Project
 
@@ -28,8 +30,8 @@ This directory contains a lightweight, interactive web application designed to d
 
 ## 📝 Development Conventions
 
-- **Data Management**: Always update the schedule by editing `js/schedule.json`.
-- **Filtering & Logic**: Any cross-filter dependencies (like auto-switching members) should be implemented within the filter event listeners in `js/script.js`.
+- **Data Management**: Always update the schedule by editing `js/schedule.json` or `js/plynoi_schedule.json`.
+- **Filtering & Logic**: Any cross-filter dependencies (like auto-switching members) should be implemented within the filter event listeners in `js/script.js`. The `updateMemberFilterOptions` function handles dynamic dropdown updates.
 - **Sorting**: To make a new column sortable, add the `data-sort="property_name"` attribute to the `<th>` in `index.html`.
 - **Styling**: New activity types (e.g., `Fansign`) should be added as CSS classes in `css/styles.css` and mapped in the `renderTable` function.
 - **Performance**: Maintain the `rowCache` pattern to ensure that filtering and sorting remain instantaneous even with large datasets.

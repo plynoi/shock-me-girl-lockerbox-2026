@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Get references to the filter dropdowns and the table body where data will be displayed
   const activityFilter = document.getElementById('activityFilter');
   const memberFilter = document.getElementById('memberFilter');
+  const plynoiToggle = document.getElementById('plynoiToggle');
   const tableBody = document.querySelector('table tbody');
   const headers = document.querySelectorAll('th[data-sort]');
 
@@ -16,7 +17,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Variables to store our raw data and a 'cache' (shortcut) of the table rows 
   // for much faster filtering later.
-  let scheduleData = [];
+  let allScheduleData = []; // Full list from the JSON file
+  let scheduleData = [];    // Currently active list (filtered by Plynoi toggle)
   let rowCache = [];
   let currentSort = { column: null, direction: 'asc' };
 
@@ -32,10 +34,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
       // Convert the raw file data into a JavaScript list (array)
-      scheduleData = await response.json();
+      allScheduleData = await response.json();
 
-      // Now that we have the data, sort it by time (asc) and build the table
-      sortData('time');
+      // Apply the initial schedule selection (standard vs plynoi)
+      applyScheduleSelection();
     } catch (error) {
       // If there's a network error or the file is broken, show an error message to the user
       console.error('Error loading schedule:', error);
@@ -49,12 +51,48 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   /**
+   * Switch between the full schedule and the Plynoi-only filtered schedule.
+   */
+  function applyScheduleSelection() {
+    const isPlynoi = plynoiToggle.checked;
+
+    if (isPlynoi) {
+      // Filter only items marked for the Plynoi schedule
+      scheduleData = allScheduleData.filter(item => item.plynoi_schedule === true);
+    } else {
+      // Use the full list
+      scheduleData = [...allScheduleData];
+    }
+
+    // Update the member filter options based on what's available in the current set
+    updateMemberFilterOptions();
+
+    // Reset sort state and show the data (sorted by time by default)
+    currentSort = { column: null, direction: 'asc' };
+    sortData('time');
+  }
+
+  /**
+   * Update the member filter options dynamically.
+   */
+  function updateMemberFilterOptions() {
+    // Get unique members from the current scheduleData
+    const members = [...new Set(scheduleData.map(item => item.member))].sort();
+
+    let optionsHtml = '<option value="all">All Members</option>';
+    members.forEach(member => {
+      optionsHtml += `<option value="${member}">${member}</option>`;
+    });
+
+    memberFilter.innerHTML = optionsHtml;
+  }
+
+  /**
    * Take our list of data and build the HTML rows to show in the table.
-   * @param {Array} data - The list of schedule objects (from our JSON file).
+   * @param {Array} data - The list of schedule objects.
    */
   function renderTable(data) {
     // STEP 1: Build the HTML for all rows as one long string.
-    // Doing this in memory first is much faster than updating the page for every single row.
     const rowsHtml = data.map((item) => {
       // Choose a different CSS color class based on the activity type
       let activityClass = 'activity-m-r'; // Default
@@ -75,17 +113,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         </tr>`;
     }).join('');
 
-    // STEP 2: Update the table on the actual webpage in one single operation.
+    // STEP 2: Update the table on the actual webpage.
     tableBody.innerHTML = rowsHtml;
 
-    // STEP 3: Optimization - Save a "shortcut" to each row and its data.
-    // This means when the user changes a filter later, the script doesn't have 
-    // to search through the entire webpage again. It just looks at these shortcuts.
+    // STEP 3: Optimization - Save shortcuts for fast filtering.
     const rowElements = tableBody.querySelectorAll('tr');
     rowCache = data.map((item, index) => ({
-      element: rowElements[index], // The actual <tr> element on the page
-      activity: item.activity, // The activity name for this row
-      member: item.member, // The member name for this row
+      element: rowElements[index],
+      activity: item.activity,
+      member: item.member,
     }));
 
     // STEP 4: Apply current filters to the new rows
@@ -93,32 +129,23 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   /**
-   * Hide or show rows based on what the user selects in the dropdown menus.
+   * Hide or show rows based on dropdown selections.
    */
   function updateFilters() {
-    // Get the current values selected in both dropdowns
     const activityValue = activityFilter.value;
     const memberValue = memberFilter.value;
 
-    // Loop through our saved "shortcuts" instead of searching the whole table again.
     rowCache.forEach(({ element, activity, member }) => {
-      // Check if the row matches the selected activity filter
       const activityMatch = activityValue === 'all' || activity === activityValue;
-
-      // Check if the row matches the selected member filter
       const memberMatch = memberValue === 'all' || member === memberValue;
-
-      // If BOTH filters match, show the row. Otherwise, hide it.
       element.style.display = (activityMatch && memberMatch) ? '' : 'none';
     });
   }
 
   /**
    * Sort the schedule data by a specific column.
-   * @param {string} column - The key in the data object to sort by.
    */
   function sortData(column) {
-    // Toggle direction if clicking the same column
     if (currentSort.column === column) {
       currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
     } else {
@@ -126,12 +153,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       currentSort.direction = 'asc';
     }
 
-    // Sort the raw data array
     scheduleData.sort((a, b) => {
       let valA = a[column];
       let valB = b[column];
 
-      // Convert to number if possible (for Round or Time comparison)
       if (!isNaN(valA) && !isNaN(valB)) {
         valA = Number(valA);
         valB = Number(valB);
@@ -142,7 +167,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       return 0;
     });
 
-    // Update header UI to show sort direction
     headers.forEach(header => {
       header.classList.remove('sort-asc', 'sort-desc');
       if (header.dataset.sort === column) {
@@ -150,7 +174,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     });
 
-    // Re-render the table with sorted data
     renderTable(scheduleData);
   }
 
@@ -159,9 +182,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 1. Run the initial data loading process
   await loadSchedule();
 
-  // 2. Start listening for when the user changes a dropdown menu
+  // 2. Filter Listeners
   activityFilter.addEventListener('change', () => {
-    // If "Fansign" is selected, automatically switch the member filter to "Pancake"
     if (activityFilter.value === 'Fansign') {
       memberFilter.value = 'Pancake';
     }
@@ -170,7 +192,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   memberFilter.addEventListener('change', updateFilters);
 
-  // 3. Add click listeners for sorting to table headers
+  // 3. Schedule Toggle Listener
+  plynoiToggle.addEventListener('change', applyScheduleSelection);
+
+  // 4. Header Sorting Listeners
   headers.forEach(header => {
     header.addEventListener('click', () => {
       sortData(header.dataset.sort);

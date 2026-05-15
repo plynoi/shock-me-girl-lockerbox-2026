@@ -13,7 +13,8 @@
         "round": "3",
         "time": "13:00-14:00",
         "closeTime": "13:45",
-        "lane": "LANE 3"
+        "lane": "LANE 3",
+        "plynoi_schedule": true
     },
     {
         "activity": "Meet & Receive",
@@ -37,7 +38,8 @@
         "round": "5",
         "time": "15:00-16:00",
         "closeTime": "15:45",
-        "lane": "LANE 4"
+        "lane": "LANE 4",
+        "plynoi_schedule": true
     },
     {
         "activity": "Meet & Receive",
@@ -61,7 +63,8 @@
         "round": "2",
         "time": "17:00-18:00",
         "closeTime": "17:45",
-        "lane": "LANE 1"
+        "lane": "LANE 1",
+        "plynoi_schedule": true
     },
     {
         "activity": "2-Shot",
@@ -77,7 +80,8 @@
         "round": "3",
         "time": "18:00-19:00",
         "closeTime": "18:45",
-        "lane": "LANE 4"
+        "lane": "LANE 4",
+        "plynoi_schedule": true
     },
     {
         "activity": "2-Shot",
@@ -117,7 +121,8 @@
         "round": "1",
         "time": "13:00-14:00",
         "closeTime": "13:45",
-        "lane": "LANE 0"
+        "lane": "LANE 0",
+        "plynoi_schedule": true
     },
     {
         "activity": "Fansign",
@@ -125,7 +130,8 @@
         "round": "2",
         "time": "14:00-15:00",
         "closeTime": "14:45",
-        "lane": "LANE 0"
+        "lane": "LANE 0",
+        "plynoi_schedule": true
     },
     {
         "activity": "Fansign",
@@ -133,7 +139,8 @@
         "round": "3",
         "time": "16:00-17:00",
         "closeTime": "16:45",
-        "lane": "LANE 0"
+        "lane": "LANE 0",
+        "plynoi_schedule": true
     },
     {
         "activity": "Fansign",
@@ -141,7 +148,8 @@
         "round": "4",
         "time": "17:00-18:00",
         "closeTime": "17:45",
-        "lane": "LANE 0"
+        "lane": "LANE 0",
+        "plynoi_schedule": true
     },
     {
         "activity": "Fansign",
@@ -149,6 +157,7 @@
         "round": "5",
         "time": "18:00-19:00",
         "closeTime": "18:45",
-        "lane": "LANE 0"
+        "lane": "LANE 0",
+        "plynoi_schedule": true
     }
 ]
